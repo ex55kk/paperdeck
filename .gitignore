@@ -1,0 +1,14 @@
+/node_modules/
+/data/
+/dist/
+*.log
+*.tmp
+*.dpapi
+.env
+.env.*
+*.pem
+*.key
+*-cache.json
+/.idea/
+/.vscode/
+*.zip
