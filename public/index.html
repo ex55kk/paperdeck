@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="deck" content="__DECK_KEY__" />
+    <title>PaperDeck · 假人控制台</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><img src="/logo.svg" alt="" />PaperDeck</div>
+        <nav id="nav">
+          <button class="active" data-page="desk"><i data-icon="grid"></i>控制台</button
+          ><button data-page="test"><i data-icon="code"></i>自动化测试</button
+          ><button data-page="logs"><i data-icon="log"></i>运行记录</button>
+        </nav>
+        <span class="local" id="local"><b class="dot"></b>本机服务</span
+        ><button id="settings" title="服务器配置"><i data-icon="sliders"></i>服务器配置</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1 id="heading">假人控制台</h1>
+          <div id="serverLine" class="row subdued"><span>读取服务器状态…</span></div>
+        </div>
+        <div class="row">
+          <button id="probe" title="刷新服务器状态" aria-label="刷新服务器状态">
+            <i data-icon="refresh"></i></button
+          ><button class="primary" id="add"><i data-icon="plus"></i>新建假人</button>
+        </div>
+      </div>
+      <div class="layout">
+        <aside class="card">
+          <div class="cap">
+            <h2>假人列表</h2>
+            <span id="count" class="badge">0 / 6</span><span class="spacer"></span
+            ><label class="row"><input type="checkbox" id="all" />全选</label>
+          </div>
+          <div class="batch">
+            <button id="up"><i data-icon="play"></i>批量上线</button
+            ><button id="down"><i data-icon="stop"></i>批量下线</button>
+          </div>
+          <div id="list"></div>
+          <div class="foot">
+            <div class="row">
+              <span id="selection">已选 0 个</span><span class="spacer"></span
+              ><button class="text" id="command"><i data-icon="terminal"></i>批量指令</button>
+            </div>
+          </div>
+        </aside>
+        <div id="desk" class="page">
+          <section class="card" id="focus">
+            <div class="cap">
+              <h2 id="botTitle">第一视角</h2>
+              <span id="phase"></span><span class="spacer"></span>
+              <div id="profileActions" class="row" hidden>
+                <button id="edit" title="编辑假人"><i data-icon="edit"></i>编辑</button
+                ><button id="toggle"></button>
+              </div>
+            </div>
+            <div id="reason" hidden></div>
+            <div id="login" hidden>
+              在
+              <a href="https://www.microsoft.com/link" target="_blank" rel="noreferrer">微软登录页面</a>
+              输入设备码 <strong id="device"></strong>，仅在本人发起时授权。
+            </div>
+            <div id="intro">
+              <div id="island" aria-hidden="true"></div>
+              <div class="introtext">
+                <span class="eyebrow">PAPERDECK &nbsp; / &nbsp; JAVA</span>
+                <h2 id="introTitle">创建第一个假人</h2>
+                <p id="introCopy">创建后即可连接服务器、查看第一视角，<br />或用多个假人测试插件。</p>
+                <button id="begin" class="primary">开始创建</button>
+              </div>
+            </div>
+            <div id="live" hidden>
+              <div id="stats"></div>
+              <div class="tabs" id="tabs">
+                <button data-tab="screen" class="active">第一视角</button
+                ><button data-tab="interact">移动与交互</button
+                ><button data-tab="inventory">背包与容器</button>
+              </div>
+              <div id="screen" class="panel">
+                <div class="viewport">
+                  <canvas
+                    width="320"
+                    height="180"
+                    id="canvas"
+                    tabindex="0"
+                    aria-label="假人第一视角"
+                  ></canvas
+                  ><span class="hud" id="hud"></span><span class="sight"></span
+                  ><button id="lock">启用键鼠</button>
+                </div>
+                <div class="row tips">
+                  <span>WASD 移动 · 空格跳跃 · Shift 潜行 · Ctrl 疾跑 · 鼠标左右键交互 · Esc 退出</span
+                  ><span class="spacer"></span><button data-do="halt" class="danger">停止动作</button>
+                </div>
+              </div>
+              <div id="interact" class="panel" hidden>
+                <h3>移动与视角</h3>
+                <div class="row flex">
+                  <button data-key="forward">前进 W</button><button data-key="left">左移 A</button
+                  ><button data-key="back">后退 S</button><button data-key="right">右移 D</button
+                  ><button data-key="jump">跳跃</button><button data-key="sneak">潜行</button
+                  ><button data-key="sprint">疾跑</button
+                  ><button data-do="halt" class="danger">停止动作</button>
+                </div>
+                <div class="row flex">
+                  <label>偏航角 <input id="yaw" type="number" value="0" /></label
+                  ><label>俯仰角 <input id="pitch" type="number" value="0" /></label
+                  ><button id="look">调整视角</button><button data-do="left">左键</button
+                  ><button data-do="right">右键</button>
+                </div>
+                <h3>坐标与方块</h3>
+                <div class="row flex">
+                  <input type="number" id="x" placeholder="X" /><input
+                    type="number"
+                    id="y"
+                    placeholder="Y"
+                  /><input type="number" id="z" placeholder="Z" /><button id="here">当前位置</button
+                  ><button data-block="goto" class="primary">寻路至此</button>
+                </div>
+                <div class="row flex">
+                  <select id="face" aria-label="点击面">
+                    <option value="up">上表面</option>
+                    <option value="down">下表面</option>
+                    <option value="north">北面</option>
+                    <option value="south">南面</option>
+                    <option value="east">东面</option>
+                    <option value="west">西面</option>
+                  </select>
+                  <button data-block="block">右键方块</button><button data-block="open">打开容器</button
+                  ><button data-block="place">贴面放置</button
+                  ><button data-block="dig" class="danger">挖掘</button>
+                </div>
+                <h3>附近实体</h3>
+                <div class="row flex">
+                  <input list="near" id="target" placeholder="玩家名、实体名或 #ID" /><datalist
+                    id="near"
+                  ></datalist
+                  ><button data-entity="follow">跟随玩家</button
+                  ><button data-entity="entity">右键实体</button
+                  ><button data-entity="attack" class="danger">攻击</button>
+                </div>
+                <p id="nearby"></p>
+              </div>
+              <div id="inventory" class="panel" hidden>
+                <div class="row flex">
+                  <strong id="windowName">背包</strong><span class="spacer"></span
+                  ><select id="button">
+                    <option value="left">左键点击</option>
+                    <option value="right">右键点击</option>
+                    <option value="shift">Shift 点击</option></select
+                  ><button id="closeWindow" data-do="close">关闭容器</button>
+                </div>
+                <div id="slots"></div>
+                <p id="cursor"></p>
+                <div class="row flex" id="bar"></div>
+                <div class="row flex">
+                  <input id="item" placeholder="物品 ID，如 stone" /><select id="dest">
+                    <option value="hand">主手</option>
+                    <option value="off-hand">副手</option>
+                    <option value="head">头盔</option>
+                    <option value="torso">胸甲</option>
+                    <option value="legs">护腿</option>
+                    <option value="feet">靴子</option></select
+                  ><button id="equip">装备</button><button data-do="use">使用</button
+                  ><button data-do="release">松开</button>
+                </div>
+                <div class="row flex">
+                  <input id="amount" type="number" value="1" min="1" max="64" /><button
+                    data-transfer="deposit"
+                  >
+                    存入容器</button
+                  ><button data-transfer="withdraw">取出物品</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="cap">
+              <h2>实时消息</h2>
+              <span class="spacer"></span
+              ><select id="feedFilter" aria-label="消息筛选">
+                <option value="bot">当前假人</option>
+                <option value="all">全部假人</option>
+                <option value="chat">仅聊天与播报</option>
+              </select>
+            </div>
+            <div class="feed" id="feed"></div>
+            <form id="send" class="row">
+              <i data-icon="terminal"></i
+              ><input
+                id="line"
+                maxlength="240"
+                placeholder="输入聊天内容或 /指令，按 Enter 发送"
+                autocomplete="off"
+              /><button class="primary">发送</button>
+            </form>
+          </section>
+        </div>
+        <div id="test" class="page" hidden>
+          <section class="card">
+            <div class="cap">
+              <h2>测试脚本</h2>
+              <span class="spacer"></span><button id="example">载入示例</button
+              ><button id="savePlan">保存</button>
+            </div>
+            <div class="padded">
+              <p class="nomargin">
+                脚本会在左侧勾选的每个假人上并行执行。每个假人按顺序执行，首次失败后停止。
+              </p>
+              <textarea id="plan" spellcheck="false" aria-label="JSON 测试脚本"></textarea>
+              <div class="row flex">
+                <span id="testStatus"></span><span class="spacer"></span
+                ><button class="danger" id="cancel">终止测试</button
+                ><button class="primary" id="run"><i data-icon="play"></i>运行测试</button>
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="cap">
+              <h2>结果报告</h2>
+              <span class="spacer"></span><button id="historyRefresh">刷新</button>
+            </div>
+            <div id="history"></div>
+          </section>
+        </div>
+        <div id="logs" class="page" hidden>
+          <section class="card">
+            <div class="cap">
+              <h2>运行记录</h2>
+              <span class="spacer"></span
+              ><select id="logFilter">
+                <option value="all">全部事件</option>
+                <option value="log">运行日志</option>
+                <option value="chat">聊天</option>
+                <option value="title">Title</option>
+                <option value="subtitle">Subtitle</option>
+                <option value="actionBar">ActionBar</option>
+                <option value="window">容器</option>
+              </select>
+            </div>
+            <div id="records" class="feed"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog id="modal">
+      <form id="modalForm">
+        <div class="cap">
+          <h2 id="modalTitle"></h2>
+          <span class="spacer"></span><button type="button" id="dismiss">关闭</button>
+        </div>
+        <div id="fields" class="padded"></div>
+        <div class="row actions" id="actions"></div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

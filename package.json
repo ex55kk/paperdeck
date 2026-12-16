@@ -1,0 +1,30 @@
+{
+  "name": "paperdeck",
+  "version": "1.0.0",
+  "description": "PaperDeck 本地假人管理与插件测试",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "check": "node dist/check.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/node": "24.19.5",
+    "minecraft-data": "3.120.0",
+    "minecraft-protocol": "1.68.0",
+    "mineflayer": "4.39.1",
+    "mineflayer-pathfinder": "2.4.5",
+    "prismarine-auth": "3.1.1",
+    "typescript": "5.9.3",
+    "vec3": "0.1.10",
+    "zod": "4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
