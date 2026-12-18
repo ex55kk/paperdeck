@@ -1,5 +1,13 @@
 # minecraft-data
 
+[← PaperDeck](../README.md)　/　[Attribution](NOTICE.md)　/　[Data](#data)　/　[Extraction](#extraction)　/　[License](#license)
+
+> **PaperDeck maintainer’s note**
+>
+> This is the upstream README for [minecraft-data at `282f19b`](https://github.com/PrismarineJS/minecraft-data/tree/282f19b06c7cc98f055c39787acf93904b9587fa). The version lists below describe minecraft-data. For PaperDeck’s supported configurations, see the [protocol notes](../README.md#协议与检测). Relative links below point back to that revision.
+
+---
+
 [![Discord](https://img.shields.io/badge/chat-on%20discord-brightgreen.svg)](https://discord.gg/GsEFRM8)
 [![Gitter](https://img.shields.io/badge/chat-on%20gitter-brightgreen.svg)](https://gitter.im/PrismarineJS/general)
 [![Irc](https://img.shields.io/badge/chat-on%20irc-brightgreen.svg)](https://irc.gitter.im/)
@@ -28,7 +36,7 @@ Minecraft-data is language independent, you can use it with these language speci
 | [mcdata](https://github.com/wlwanpan/mcdata) | Go | everything |
 | [minecraft-data-rs](https://github.com/Trivernis/minecraft-data-rs) | Rust | everything |
 
-If you want to use minecraft-data in a new language, we advise you to [create a new wrapper](doc/make-a-new-wrapper.md)
+If you want to use minecraft-data in a new language, we advise you to [create a new wrapper](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/doc/make-a-new-wrapper.md)
 
 ## Data
 
@@ -55,19 +63,19 @@ Data provided:
 | Versions | all the versions supported in minecraft-data |
 | Block collision shapes | |
 | Foods | list of foods each with there id, saturation, foodpoints and more |
-| Commands | a tree structure for vanilla minecraft server commands, and some info needed to implement sub-parsers.
-| Legacy | mappings between legacy (1.12) and post-flattening (1.13+) blocks and items ids
-| Skin data | (bedrock edition) Skin geometry and texture data for steve skin
-| Features | This can be used to check is a specific feature is available in the current Minecraft version. This is usually only required for handling version-specific functionality.
-| Sounds | For versions that use a sound id over the network (1.9+) this provides mappings between network sound id and sound name. 
+| Commands | a tree structure for vanilla minecraft server commands, and some info needed to implement sub-parsers. |
+| Legacy | mappings between legacy (1.12) and post-flattening (1.13+) blocks and items ids |
+| Skin data | (bedrock edition) Skin geometry and texture data for steve skin |
+| Features | This can be used to check is a specific feature is available in the current Minecraft version. This is usually only required for handling version-specific functionality. |
+| Sounds | For versions that use a sound id over the network (1.9+) this provides mappings between network sound id and sound name.  |
 
 See more information about this data in the [documentation](http://prismarinejs.github.io/minecraft-data/)
 
 ## Documentation
 
- * See [doc/history.md](doc/history.md)
+ * See [doc/history.md](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/doc/history.md)
  * [Documentation generated using the json schemas and docson](http://prismarinejs.github.io/minecraft-data)
- * [Textual documentation of the recipe format](doc/recipes.md)
+ * [Textual documentation of the recipe format](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/doc/recipes.md)
 
 ## Projects using minecraft-data
 
@@ -95,7 +103,7 @@ The [minecraft-data-auto-updater](https://github.com/PrismarineJS/minecraft-data
 
 ### Bedrock Edition
 
-See [bedrock.md](./doc/bedrock.md) for information on updating data.
+See [bedrock.md](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/doc/bedrock.md) for information on updating data.
 
 Specifically, [minecraft-data-auto-updater](https://github.com/PrismarineJS/minecraft-data-auto-updater) calls [minecraft-data-generator-server](https://github.com/PrismarineJS/minecraft-data-generator-server)
 
@@ -128,10 +136,10 @@ Pages interesting to manually update the data if necessary:
 
 Minecraft data provides scripts to audit the data, they can be useful to check the data is correct :
 
- * [audit_blocks](tools/js/test/audit_blocks.js)
- * [audit_items](tools/js/test/audit_items.js)
- * [audit_recipes](tools/js/test/audit_recipes.js)
- * [audit_shapes](tools/js/test/audit_shapes.js)
+ * [audit_blocks](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/tools/js/test/audit_blocks.js)
+ * [audit_items](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/tools/js/test/audit_items.js)
+ * [audit_recipes](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/tools/js/test/audit_recipes.js)
+ * [audit_shapes](https://github.com/PrismarineJS/minecraft-data/blob/282f19b06c7cc98f055c39787acf93904b9587fa/tools/js/test/audit_shapes.js)
 
 Minecraft data also provides json schemas in enums_schemas/ that are used in
 test/test.js to check the json file are valid relative to these schemas.

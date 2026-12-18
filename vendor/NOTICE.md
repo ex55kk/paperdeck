@@ -1,6 +1,14 @@
 # 26.2 data attribution
 
+[← PaperDeck](../README.md)　/　[Upstream README](UPSTREAM.md)　/　[Compatibility layer](../src/compat.ts)
+
+PaperDeck loads this snapshot for Java Edition 26.2 (protocol 776). For the exact dependency versions, see the [compatibility notes](../README.md#协议与检测).
+
+## Source
+
 The files under `26.2/` are unmodified JSON files from the [PrismarineJS/minecraft-data contributors](https://github.com/PrismarineJS/minecraft-data/tree/282f19b06c7cc98f055c39787acf93904b9587fa/data/pc/26.2), commit `282f19b06c7cc98f055c39787acf93904b9587fa` from [PR 1219](https://github.com/PrismarineJS/minecraft-data/pull/1219). The upstream README identifies the license as MIT and describes additional source attribution. See [UPSTREAM.md](UPSTREAM.md).
+
+## MIT license
 
 Copyright (c) PrismarineJS/minecraft-data contributors
 
